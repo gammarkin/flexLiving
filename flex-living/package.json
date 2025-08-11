@@ -1,0 +1,31 @@
+{
+  "name": "flex-living",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@heroui/date-picker": "^2.3.25",
+    "@mui/lab": "^7.0.0-beta.14",
+    "@mui/material": "^7.2.0",
+    "@mui/x-charts": "^8.9.2",
+    "@mui/x-date-pickers": "^8.9.2",
+    "@mui/x-date-pickers-pro": "^8.9.2",
+    "antd": "^5.26.7",
+    "axios": "^1.11.0",
+    "dayjs": "^1.11.13",
+    "next": "15.4.5",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "tailwindcss": "^4"
+  }
+}

@@ -1,0 +1,40 @@
+@import 'tailwindcss';
+
+:root {
+	--background: repeating-linear-gradient(
+			45deg,
+			transparent,
+			transparent 10px,
+			#ffffff 10px,
+			#ffffff 20px
+		),
+		linear-gradient(to bottom, #ffffff, #182f2e0e);
+	--foreground: #000000;
+}
+
+@theme inline {
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--font-sans: var(--font-geist-sans);
+	--font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--background: repeating-linear-gradient(
+				45deg,
+				transparent,
+				transparent 10px,
+				#182f2ef5 10px,
+				#182f2e 20px
+			),
+			linear-gradient(to bottom, #182f2e, #182f2ef5);
+		--foreground: #ededed;
+	}
+}
+
+body {
+	background: var(--background);
+	color: var(--foreground);
+	font-family: Arial, Helvetica, sans-serif;
+}

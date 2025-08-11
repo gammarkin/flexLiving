@@ -1,0 +1,7 @@
+export { captalizeFirstLetter } from './captalizeFirstLetter'
+export { stringToColor } from './stringToColor'
+export { stringAvatar } from './stringAvatar'
+export { transformRatedValue } from './transformRatedValue'
+export { searchMinimumRating } from './searchMinimumRating'
+export { handleDetailRatingChange } from './handleDetailRatingChange'
+export { sortByCategories } from './sortByCategories'
