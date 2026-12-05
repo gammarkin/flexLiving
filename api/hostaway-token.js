@@ -7,6 +7,8 @@ const router = express.Router();
 const HOSTAWAY_CLIENT_ID = process.env.HOSTAWAY_CLIENT_ID;
 const HOSTAWAY_CLIENT_SECRET = process.env.HOSTAWAY_CLIENT_SECRET;
 
+const mockResponse = () => ({ status: 'success', result: mockData, count: mockData.length, mock: true });
+
 const auth = async () => {
 	try {
 		const params = new URLSearchParams();
@@ -25,32 +27,38 @@ const auth = async () => {
 		return response.data;
 	} catch (error) {
 		console.error('Token fetch error:', error.response?.data || error.message);
+		return null;
 	}
 };
 
 router.get('/api/reviews/hostaway', async (req, res) => {
-	const { access_token, token_type } = await auth();
+	// Without credentials there is nothing to call: serve the mock data
+	if (!HOSTAWAY_CLIENT_ID || !HOSTAWAY_CLIENT_SECRET) {
+		return res.status(200).json(mockResponse());
+	}
 
-	if (!HOSTAWAY_CLIENT_SECRET || HOSTAWAY_CLIENT_ID) {
-		return res.status(200).json({ status: 'sucess', result: mockData, count: mockData.length, mock: true });
+	const token = await auth();
+
+	// Keep the dashboard usable when the token request fails (the error is logged above)
+	if (!token?.access_token) {
+		return res.status(200).json(mockResponse());
 	}
 
 	try {
 		const response = await axios.get('https://api.hostaway.com/v1/reviews', {
 			headers: {
-				'Authorization': `${token_type} ${access_token}`,
+				'Authorization': `${token.token_type} ${token.access_token}`,
 			},
 		});
 
-		if (!response.data || !response.data.result.length) {
-			// return mock data for now for display purposes
-
-			return res.status(200).json({ status: 'sucess', result: mockData, count: mockData.length, mock: true });
+		// The sandbox returns no reviews, so fall back to the mock data for display purposes
+		if (!response.data?.result?.length) {
+			return res.status(200).json(mockResponse());
 		}
 
 		res.status(200).json(response.data);
 	} catch (error) {
-		console.error('Reviews fetch error:', error);
+		console.error('Reviews fetch error:', error.response?.data || error.message);
 		res.status(500).json({ error: 'Failed to fetch reviews' });
 	}
 });
